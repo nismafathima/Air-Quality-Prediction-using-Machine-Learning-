@@ -1,0 +1,67 @@
+random_seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_csv: data/processed/clean_station.csv
+  reports_dir: reports
+  model_dir: models
+  mlruns_dir: mlruns
+  log_path: logs/predictions.csv
+
+dataset:
+  name: "Beijing Multi-Site Air-Quality Data (UCI Machine Learning Repository, CC BY 4.0)"
+  page: "https://archive.ics.uci.edu/dataset/501"
+  doi: "10.24432/C5RK5G"
+  url: "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip"
+  station: "Aotizhongxin"
+  target: "PM2.5"
+  interpolation_limit_hours: 3
+
+validation:
+  max_missing_fraction: 0.3
+  outlier_iqr_multiplier: 3.0
+  physical_bounds:
+    PM2.5: [0, 1000]
+    PM10: [0, 2000]
+    SO2: [0, 1000]
+    NO2: [0, 1000]
+    CO: [0, 50000]
+    O3: [0, 1000]
+    TEMP: [-50, 60]
+    PRES: [900, 1100]
+    DEWP: [-60, 40]
+    RAIN: [0, 500]
+    WSPM: [0, 60]
+
+split:
+  train_end: "2015-12-31 23:00:00"
+  val_end: "2016-12-31 23:00:00"
+
+model:
+  candidates: [linear_regression, ridge, random_forest, xgboost]
+  selection_metric: MAE
+  ridge:
+    alpha: 1.0
+  random_forest:
+    n_estimators: 200
+    max_depth: 14
+    min_samples_leaf: 5
+  xgboost:
+    n_estimators: 400
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+  permutation_importance_rows: 5000
+  permutation_repeats: 5
+
+mlflow:
+  enabled: true
+  experiment_name: air-quality-pm25
+
+monitoring:
+  psi_bins: 10
+  psi_warning_threshold: 0.1
+  psi_drift_threshold: 0.2
+  unusual_z_threshold: 4.0
+  recent_window_days: 90
