@@ -16,7 +16,7 @@ The Streamlit dashboard communicates with FastAPI automatically for predictions 
 - Track experiments and manage model versions.
 - Expose predictions through a REST API.
 - Build an interactive dashboard for analysis, prediction and monitoring.
-- Include automated tests and GitHub Actions CI.
+
 
 ## 2. Dataset
 
@@ -119,8 +119,7 @@ These results are from the completed training run. They are not assumed to be re
 | Dashboard | Streamlit |
 | Monitoring | PSI drift and unusual-input detection |
 | Logging | Prediction logging |
-| Testing | Pytest unit and integration tests |
-| CI | GitHub Actions |
+| Testing | Pytest unit and integration test |
 
 ### Monitoring
 
@@ -313,7 +312,6 @@ air-quality-prediction/
 │   ├── unit/
 │   └── integration/
 │
-├── .github/workflows/
 ├── .env.example
 ├── requirements.txt
 ├── requirements-dev.txt
